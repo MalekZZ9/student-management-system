@@ -11,5 +11,7 @@ namespace Infrastructure.Interfaces
         List<StudentResponseDto> GetAllStudents();
         StudentResponseDto? GetStudentById(int id);
         StudentResponseDto AddStudent(StudentCreateDto studentDto);
+        StudentResponseDto? UpdateStudent(int id, StudentCreateDto studentDto);
+        int DeleteStudent(int id);
     }
 }

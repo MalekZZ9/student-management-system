@@ -52,6 +52,37 @@ namespace Infrastructure.Services
             return ConvertToResponseDto(student);
         }
 
+        public StudentResponseDto? UpdateStudent(int id, StudentCreateDto studentDto)
+        {
+            Student? student = _studentRepository.GetById(id);
+
+            if (student == null)
+            {
+                return null;
+            }
+
+            student.PersonId = studentDto.PersonId;
+            student.ClassId = studentDto.ClassId;
+            student.EnrollmentDate = studentDto.EnrollmentDate;
+            student.Status = studentDto.Status;
+
+            _studentRepository.Update(student);
+
+            return ConvertToResponseDto(student);
+        }
+
+        public int DeleteStudent(int id)
+        {
+            Student? student = _studentRepository.GetById(id);
+
+            if (student == null)
+            {
+                return 0;
+            }
+
+            return _studentRepository.Delete(student);
+        }
+
         private StudentResponseDto ConvertToResponseDto(Student student)
         {
             return new StudentResponseDto

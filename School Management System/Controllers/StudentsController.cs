@@ -45,5 +45,34 @@ namespace School_Management_System.Controllers
                 new { id = student.StudentId },
                 student);
         }
+
+        [HttpPut("Update/{id}")]
+        public ActionResult<StudentResponseDto> UpdateStudent(
+            int id,
+            StudentCreateDto studentDto)
+        {
+            StudentResponseDto? student =
+                _studentService.UpdateStudent(id, studentDto);
+
+            if (student == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(student);
+        }
+
+        [HttpDelete("Delete/{id}")]
+        public IActionResult DeleteStudent(int id)
+        {
+            int deletedRows = _studentService.DeleteStudent(id);
+
+            if (deletedRows == 0)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
+        }
     }
 }
