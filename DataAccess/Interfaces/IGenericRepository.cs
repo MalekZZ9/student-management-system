@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace DataAccess.Interfaces
+{
+    public interface IGenericRepository<T> where T : class
+    {
+        List<T> GetAll();
+        T? GetById(object id);
+        int Add(T entity);
+        int Update(T entity);
+        int Delete(T entity);
+    }
+}
