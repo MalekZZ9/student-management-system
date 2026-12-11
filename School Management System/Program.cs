@@ -35,6 +35,9 @@ builder.Services.AddScoped<IParentService, ParentService>();
 builder.Services.AddScoped<IManagerService, ManagerService>();
 builder.Services.AddScoped<IExamService, ExamService>();
 builder.Services.AddScoped<IExamResultService, ExamResultService>();
+builder.Services.AddScoped<IPaymentService, PaymentService>();
+builder.Services.AddScoped<IStudentParentService, StudentParentService>();
+builder.Services.AddScoped<IClassSubjectService, ClassSubjectService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 string jwtKey = builder.Configuration["Jwt:Key"]
