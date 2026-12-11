@@ -2,11 +2,13 @@
 using Infrastructure.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace School_Management_System.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Student,Manager")]
     public class StudentsController : ControllerBase
     {
         private readonly IStudentService _studentService;
