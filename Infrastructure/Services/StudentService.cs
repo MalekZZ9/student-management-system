@@ -1,0 +1,67 @@
+﻿using Core.DTOs;
+using Core.Models;
+using DataAccess.Interfaces;
+using Infrastructure.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Infrastructure.Services
+{
+
+    public class StudentService : IStudentService
+    {
+        private readonly IGenericRepository<Student> _studentRepository;
+
+        public StudentService(IGenericRepository<Student> studentRepository)
+        {
+            _studentRepository = studentRepository;
+        }
+
+        public List<StudentResponseDto> GetAllStudents()
+        {
+            return _studentRepository.GetAll()
+                .Select(ConvertToResponseDto)
+                .ToList();
+        }
+
+        public StudentResponseDto? GetStudentById(int id)
+        {
+            Student? student = _studentRepository.GetById(id);
+
+            if (student == null)
+            {
+                return null;
+            }
+
+            return ConvertToResponseDto(student);
+        }
+
+        public StudentResponseDto AddStudent(StudentCreateDto studentDto)
+        {
+            Student student = new Student
+            {
+                PersonId = studentDto.PersonId,
+                ClassId = studentDto.ClassId,
+                EnrollmentDate = studentDto.EnrollmentDate,
+                Status = studentDto.Status
+            };
+
+            _studentRepository.Add(student);
+
+            return ConvertToResponseDto(student);
+        }
+
+        private StudentResponseDto ConvertToResponseDto(Student student)
+        {
+            return new StudentResponseDto
+            {
+                StudentId = student.StudentId,
+                PersonId = student.PersonId,
+                ClassId = student.ClassId,
+                EnrollmentDate = student.EnrollmentDate,
+                Status = student.Status
+            };
+        }
+    }
+}

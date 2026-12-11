@@ -8,6 +8,7 @@ namespace DataAccess.Repositories
 {
     public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
+
         private readonly AppDbContext _context;
         private readonly DbSet<T> _dbSet;
 
@@ -44,5 +45,6 @@ namespace DataAccess.Repositories
             _dbSet.Remove(entity);
             return _context.SaveChanges();
         }
+
     }
 }

@@ -1,0 +1,49 @@
+﻿using Core.DTOs;
+using Infrastructure.Interfaces;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace School_Management_System.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class StudentsController : ControllerBase
+    {
+        private readonly IStudentService _studentService;
+
+        public StudentsController(IStudentService studentService)
+        {
+            _studentService = studentService;
+        }
+
+        [HttpGet("Get")]
+        public ActionResult<List<StudentResponseDto>> GetAllStudents()
+        {
+            return Ok(_studentService.GetAllStudents());
+        }
+
+        [HttpGet("GetById/{id}")]
+        public ActionResult<StudentResponseDto> GetStudentById(int id)
+        {
+            StudentResponseDto? student = _studentService.GetStudentById(id);
+
+            if (student == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(student);
+        }
+
+        [HttpPost("Add")]
+        public ActionResult<StudentResponseDto> AddStudent(StudentCreateDto studentDto)
+        {
+            StudentResponseDto student = _studentService.AddStudent(studentDto);
+
+            return CreatedAtAction(
+                nameof(GetStudentById),
+                new { id = student.StudentId },
+                student);
+        }
+    }
+}
