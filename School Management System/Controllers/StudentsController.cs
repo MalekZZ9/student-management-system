@@ -38,6 +38,7 @@ namespace School_Management_System.Controllers
         }
 
         [HttpPost("Add")]
+        [Authorize(Roles = "Manager")]
         public ActionResult<StudentResponseDto> AddStudent(StudentCreateDto studentDto)
         {
             StudentResponseDto student = _studentService.AddStudent(studentDto);
@@ -49,6 +50,7 @@ namespace School_Management_System.Controllers
         }
 
         [HttpPut("Update/{id}")]
+        [Authorize(Roles = "Manager")]
         public ActionResult<StudentResponseDto> UpdateStudent(
             int id,
             StudentCreateDto studentDto)
@@ -65,6 +67,7 @@ namespace School_Management_System.Controllers
         }
 
         [HttpDelete("Delete/{id}")]
+        [Authorize(Roles = "Manager")]
         public IActionResult DeleteStudent(int id)
         {
             int deletedRows = _studentService.DeleteStudent(id);
