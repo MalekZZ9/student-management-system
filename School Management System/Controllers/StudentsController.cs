@@ -74,5 +74,21 @@ namespace School_Management_System.Controllers
 
             return NoContent();
         }
+
+        [HttpGet("Search")]
+        public ActionResult<PaginatedStudentResponseDto> SearchStudents(
+            string? search = null,
+            int? classId = null,
+            int page = 1,
+            int pageSize = 10,
+            bool descending = false)
+        {
+            return Ok(_studentService.SearchStudents(
+                search,
+                classId,
+                page,
+                pageSize,
+                descending));
+        }
     }
 }

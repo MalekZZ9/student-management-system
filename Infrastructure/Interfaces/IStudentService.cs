@@ -13,5 +13,11 @@ namespace Infrastructure.Interfaces
         StudentResponseDto AddStudent(StudentCreateDto studentDto);
         StudentResponseDto? UpdateStudent(int id, StudentCreateDto studentDto);
         int DeleteStudent(int id);
+        PaginatedStudentResponseDto SearchStudents(
+            string? search,
+            int? classId,
+            int page,
+            int pageSize,
+            bool descending);
     }
 }

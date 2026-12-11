@@ -94,5 +94,52 @@ namespace Infrastructure.Services
                 Status = student.Status
             };
         }
+
+        public PaginatedStudentResponseDto SearchStudents(
+            string? search,
+            int? classId,
+            int page,
+            int pageSize,
+            bool descending)
+        {
+            page = page < 1 ? 1 : page;
+            pageSize = pageSize < 1 ? 10 : pageSize;
+
+            List<Student> students = _studentRepository.GetAll();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                students = students
+                    .Where(student => student.Status.Contains(
+                        search,
+                        StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            if (classId.HasValue)
+            {
+                students = students
+                    .Where(student => student.ClassId == classId.Value)
+                    .ToList();
+            }
+
+            students = descending
+                ? students.OrderByDescending(student => student.StudentId).ToList()
+                : students.OrderBy(student => student.StudentId).ToList();
+
+            int totalCount = students.Count;
+
+            return new PaginatedStudentResponseDto
+            {
+                Students = students
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .Select(ConvertToResponseDto)
+                    .ToList(),
+                TotalCount = totalCount,
+                Page = page,
+                PageSize = pageSize
+            };
+        }
     }
 }
