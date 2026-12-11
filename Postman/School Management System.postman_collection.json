@@ -1,0 +1,1253 @@
+{
+  "info": {
+    "_postman_id": "33c15ecd-ac4f-46b7-b28e-bbb5327b1f34",
+    "name": "School Management System",
+    "description": "Start the API after applying the included EF Core migration. A new empty database is seeded with sample records. Use the demo Manager login below for write requests. The ID variables match the sample data in a fresh database; update them if your database already has records.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5226/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "schoolId",
+      "value": "1"
+    },
+    {
+      "key": "classId",
+      "value": "1"
+    },
+    {
+      "key": "subjectId",
+      "value": "1"
+    },
+    {
+      "key": "personId",
+      "value": "2"
+    },
+    {
+      "key": "studentPersonId",
+      "value": "2"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "teacherId",
+      "value": "1"
+    },
+    {
+      "key": "parentId",
+      "value": "1"
+    },
+    {
+      "key": "managerId",
+      "value": "1"
+    },
+    {
+      "key": "classSubjectId",
+      "value": "1"
+    },
+    {
+      "key": "examId",
+      "value": "1"
+    },
+    {
+      "key": "paymentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register demo student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{studentPersonId}},\n  \"userName\": \"student\",\n  \"password\": \"Student123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Auth/Register"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) {",
+                  "    pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as demo manager",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userName\": \"manager\",\n  \"password\": \"Manager123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Auth/Login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) {",
+                  "    pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as demo student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userName\": \"student\",\n  \"password\": \"Student123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Auth/Login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) {",
+                  "    pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Schools",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Schools/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Schools/GetById/{{schoolId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Schools/Search?search=Demo&establishedYear=2000&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test School\",\n  \"address\": \"1 Test Street\",\n  \"phone\": \"0791111111\",\n  \"email\": \"test.school@example.com\",\n  \"establishedDate\": \"2020-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Schools/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test School\",\n  \"address\": \"1 Test Street\",\n  \"phone\": \"0791111111\",\n  \"email\": \"test.school@example.com\",\n  \"establishedDate\": \"2020-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Schools/Update/{{schoolId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Schools/Delete/{{schoolId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Classes",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Classes/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Classes/GetById/{{classId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Classes/Search?search=7&schoolId={{schoolId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schoolId\": {{schoolId}},\n  \"gradeLevel\": 8,\n  \"section\": \"B\",\n  \"academicYear\": \"2026-2027\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Classes/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schoolId\": {{schoolId}},\n  \"gradeLevel\": 8,\n  \"section\": \"B\",\n  \"academicYear\": \"2026-2027\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Classes/Update/{{classId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Classes/Delete/{{classId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subjects",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Subjects/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Subjects/GetById/{{subjectId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Subjects/Search?search=Math&exactName=Mathematics&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Science\",\n  \"description\": \"Sample subject\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Subjects/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Science\",\n  \"description\": \"Sample subject\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Subjects/Update/{{subjectId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Subjects/Delete/{{subjectId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "People",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/People/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/People/GetById/{{personId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/People/Search?search=Demo&gender=F&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalNo\": \"TEST-PERSON-01\",\n  \"firstName\": \"Test\",\n  \"lastName\": \"Person\",\n  \"dateOfBirth\": \"2000-01-01\",\n  \"gender\": \"M\",\n  \"phone\": \"0791111112\",\n  \"email\": \"test.person@example.com\",\n  \"address\": \"2 Test Street\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/People/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalNo\": \"TEST-PERSON-01\",\n  \"firstName\": \"Test\",\n  \"lastName\": \"Person\",\n  \"dateOfBirth\": \"2000-01-01\",\n  \"gender\": \"M\",\n  \"phone\": \"0791111112\",\n  \"email\": \"test.person@example.com\",\n  \"address\": \"2 Test Street\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/People/Update/{{personId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/People/Delete/{{personId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Students/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Students/GetById/{{studentId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Students/Search?search=Demo&classId={{classId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{studentPersonId}},\n  \"classId\": {{classId}},\n  \"enrollmentDate\": \"2026-09-01\",\n  \"status\": \"Active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Students/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{studentPersonId}},\n  \"classId\": {{classId}},\n  \"enrollmentDate\": \"2026-09-01\",\n  \"status\": \"Active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Students/Update/{{studentId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Students/Delete/{{studentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teachers",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Teachers/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Teachers/GetById/{{teacherId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Teachers/Search?search=Demo&schoolId={{schoolId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{personId}},\n  \"schoolId\": {{schoolId}},\n  \"specialization\": \"Science\",\n  \"hireDate\": \"2022-01-01\",\n  \"salary\": 1800\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Teachers/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{personId}},\n  \"schoolId\": {{schoolId}},\n  \"specialization\": \"Science\",\n  \"hireDate\": \"2022-01-01\",\n  \"salary\": 1800\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Teachers/Update/{{teacherId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Teachers/Delete/{{teacherId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parents",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Parents/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Parents/GetById/{{parentId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Parents/Search?search=Demo&personId={{personId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{personId}},\n  \"occupation\": \"Teacher\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Parents/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{personId}},\n  \"occupation\": \"Teacher\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Parents/Update/{{parentId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Parents/Delete/{{parentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Managers",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Managers/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Managers/GetById/{{managerId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Managers/Search?search=Demo&schoolId={{schoolId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{personId}},\n  \"schoolId\": {{schoolId}},\n  \"hireDate\": \"2022-01-01\",\n  \"salary\": 2500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Managers/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personId\": {{personId}},\n  \"schoolId\": {{schoolId}},\n  \"hireDate\": \"2022-01-01\",\n  \"salary\": 2500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Managers/Update/{{managerId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Managers/Delete/{{managerId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ClassSubjects",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ClassSubjects/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ClassSubjects/GetById/{{classSubjectId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ClassSubjects/Search?classId={{classId}}&subjectId={{subjectId}}&teacherId={{teacherId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": {{classId}},\n  \"subjectId\": {{subjectId}},\n  \"teacherId\": {{teacherId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/ClassSubjects/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": {{classId}},\n  \"subjectId\": {{subjectId}},\n  \"teacherId\": {{teacherId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/ClassSubjects/Update/{{classSubjectId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/ClassSubjects/Delete/{{classSubjectId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exams",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Exams/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Exams/GetById/{{examId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Exams/Search?search=First&classSubjectId={{classSubjectId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classSubjectId\": {{classSubjectId}},\n  \"title\": \"Second Mathematics Exam\",\n  \"examType\": \"Final\",\n  \"examDate\": \"2026-12-01\",\n  \"maxScore\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Exams/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classSubjectId\": {{classSubjectId}},\n  \"title\": \"Second Mathematics Exam\",\n  \"examType\": \"Final\",\n  \"examDate\": \"2026-12-01\",\n  \"maxScore\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Exams/Update/{{examId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Exams/Delete/{{examId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExamResults",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ExamResults/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ExamResults/GetById/{{examId}}/{{studentId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ExamResults/Search?examId={{examId}}&studentId={{studentId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examId\": {{examId}},\n  \"studentId\": {{studentId}},\n  \"score\": 90\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/ExamResults/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examId\": {{examId}},\n  \"studentId\": {{studentId}},\n  \"score\": 90\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/ExamResults/Update/{{examId}}/{{studentId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/ExamResults/Delete/{{examId}}/{{studentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StudentParents",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/StudentParents/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/StudentParents/GetById/{{studentId}}/{{parentId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/StudentParents/Search?studentId={{studentId}}&parentId={{parentId}}&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"parentId\": {{parentId}},\n  \"relationship\": \"Mother\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/StudentParents/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"parentId\": {{parentId}},\n  \"relationship\": \"Mother\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/StudentParents/Update/{{studentId}}/{{parentId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/StudentParents/Delete/{{studentId}}/{{parentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Payments/Get"
+          }
+        },
+        {
+          "name": "Get by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Payments/GetById/{{paymentId}}"
+          }
+        },
+        {
+          "name": "Search, filter, and paginate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Payments/Search?studentId={{studentId}}&parentId={{parentId}}&paymentType=Tuition&page=1&pageSize=10&descending=false"
+          }
+        },
+        {
+          "name": "Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"parentId\": {{parentId}},\n  \"amount\": 100,\n  \"paymentDate\": \"2026-09-01T00:00:00\",\n  \"paymentType\": \"Tuition\",\n  \"method\": \"Cash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Payments/Add"
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"parentId\": {{parentId}},\n  \"amount\": 100,\n  \"paymentDate\": \"2026-09-01T00:00:00\",\n  \"paymentType\": \"Tuition\",\n  \"method\": \"Cash\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/Payments/Update/{{paymentId}}"
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/Payments/Delete/{{paymentId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
