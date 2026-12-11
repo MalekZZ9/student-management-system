@@ -28,6 +28,11 @@ namespace DataAccess.Repositories
             return _dbSet.Find(id);
         }
 
+        public T? GetByIds(params object[] ids)
+        {
+            return _dbSet.Find(ids);
+        }
+
         public int Add(T entity)
         {
             _dbSet.Add(entity);
