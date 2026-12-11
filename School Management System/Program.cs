@@ -26,6 +26,7 @@ builder.Services.AddScoped(
     typeof(GenericRepository<>));
 
 builder.Services.AddScoped<IStudentService, StudentService>();
+builder.Services.AddScoped<ISchoolService, SchoolService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 string jwtKey = builder.Configuration["Jwt:Key"]
