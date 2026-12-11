@@ -1,0 +1,17 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio user state
+.vs/
+*.user
+*.suo
+
+# Local configuration
+**/appsettings.Development.json
+
+# Temporary backup files
+*.tmp
+
+# IDE files
+.idea/

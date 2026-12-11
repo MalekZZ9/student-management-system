@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Core/Core.csproj" />
+  <Project Path="DataAccess/DataAccess.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" />
+  <Project Path="School Management System/API.csproj" />
+</Solution>
